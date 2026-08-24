@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saloni & Anup — The Wedding Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{
+ --cream:#fff9f1;--paper:#fffdf9;--maroon:#7d2634;--rose:#a94f5d;
+ --gold:#c79a52;--dark:#332522;--muted:#806f68;--line:#ead9cb;
+ --shadow:0 20px 55px rgba(87,48,32,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--dark);font-family:"DM Sans",sans-serif;background:
+ radial-gradient(circle at 8% 4%,rgba(199,154,82,.14),transparent 20%),
+ radial-gradient(circle at 92% 12%,rgba(169,79,93,.10),transparent 22%),var(--cream)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#9e765c 0.55px,transparent .55px);background-size:18px 18px}
+.hero{min-height:530px;position:relative;overflow:hidden;text-align:center;padding:75px 20px 70px;
+ background:linear-gradient(180deg,rgba(255,249,241,.72),rgba(255,249,241,.96))}
+.hero:after{content:"";position:absolute;left:50%;bottom:-210px;transform:translateX(-50%);width:760px;height:400px;border:1px solid rgba(199,154,82,.35);border-radius:50%}
+.mandala{position:absolute;font-size:150px;color:rgba(199,154,82,.13);line-height:1}
+.m1{left:3%;top:35px}.m2{right:3%;top:55px;transform:rotate(35deg)}
+.kicker{position:relative;z-index:2;text-transform:uppercase;letter-spacing:.34em;color:var(--maroon);font-weight:700;font-size:11px}
+.names{position:relative;z-index:2;font-family:"Cormorant Garamond",serif;font-size:clamp(64px,11vw,112px);line-height:.8;font-weight:500;margin:27px 0 23px;color:var(--maroon)}
+.names span{color:var(--gold);font-style:italic;font-size:.72em;margin:0 7px}
+.hero p{position:relative;z-index:2;max-width:610px;margin:auto;color:var(--muted);font-size:15px;line-height:1.7}
+.hero-ornament{position:relative;z-index:2;color:var(--gold);font-size:25px;margin:22px 0}
+.container{position:relative;z-index:3;max-width:1240px;margin:-75px auto 0;padding:0 20px 80px}
+.topgrid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+.card{background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
+.progress-card{padding:26px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.progress-row h2{font-family:"Cormorant Garamond",serif;font-size:27px;margin:0;font-weight:600}.pct{color:var(--maroon);font-weight:800;font-size:18px}
+.progress{height:13px;background:#f2e7dc;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width .4s}
+.stats{display:flex;gap:25px;margin-top:16px;color:var(--muted);font-size:12px}.stats b{color:var(--dark)}
+.quote{padding:28px;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.25;color:var(--maroon);display:flex;align-items:center}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 20px}
+.search{flex:1;min-width:240px;border:1px solid var(--line);border-radius:999px;padding:12px 17px;background:#fff;font:inherit;outline:none}
+button{border:1px solid var(--line);border-radius:999px;background:#fff;padding:11px 16px;cursor:pointer;font:inherit;color:var(--dark)}
+button:hover{border-color:var(--gold)}button.active{background:var(--maroon);color:white;border-color:var(--maroon)}
+.section{margin-top:28px}.section-title{display:flex;align-items:end;justify-content:space-between;margin:0 5px 12px}.section-title h2{font:600 34px "Cormorant Garamond",serif;color:var(--maroon);margin:0}.section-title p{color:var(--muted);font-size:12px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.category{overflow:hidden}.cathead{padding:20px 22px;background:linear-gradient(135deg,#fffdf9,#fdf3e9);border-bottom:1px solid var(--line);display:flex;gap:13px;align-items:center}
+.icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#f7eadc;font-size:21px}.cathead h3{margin:0;font:600 25px "Cormorant Garamond",serif;color:var(--maroon)}.cathead small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.items{padding:8px 22px 17px}.item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #f2e7df}.item:last-child{border-bottom:0}
+.check{appearance:none;width:21px;height:21px;border:1.5px solid #cdb9a9;border-radius:7px;flex:none;cursor:pointer;background:white;margin-top:2px}.check:checked{background:var(--maroon);border-color:var(--maroon)}.check:checked:after{content:"✓";display:block;color:white;font-size:13px;text-align:center;line-height:19px}
+.item-content{flex:1}.task{font-weight:600;font-size:14px;cursor:pointer}.details{color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px}.done .task{text-decoration:line-through;color:#a79a92}
+.badge{font-size:9px;text-transform:uppercase;letter-spacing:.08em;border:1px solid #e4d2c3;color:var(--rose);padding:4px 7px;border-radius:99px;white-space:nowrap;height:max-content}
+.empty{padding:45px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:850px){.topgrid,.grid{grid-template-columns:1fr}.container{margin:-30px auto 0}.quote{font-size:21px}.hero{min-height:470px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="mandala m1">✦</div><div class="mandala m2">❈</div>
+ <div class="kicker">A celebration of love · Wedding Planner</div>
+ <div class="names">Saloni <span>&amp;</span> Anup</div>
+ <div class="hero-ornament">❦ ✦ ❦</div>
+ <p>Your complete wedding planning space — from the first guest list and invitation to the pheras, celebrations and everything in between.</p>
+</header>
+
+<main class="container">
+ <div class="topgrid">
+  <div class="card progress-card">
+   <div class="progress-row"><h2>Our Wedding Journey</h2><span class="pct" id="pct">0%</span></div>
+   <div class="progress"><div class="bar" id="bar"></div></div>
+   <div class="stats"><span><b id="done">0</b> completed</span><span><b id="remaining">0</b> remaining</span><span><b id="total">0</b> total tasks</span></div>
+  </div>
+  <div class="card quote">“From two people to one beautiful beginning — let’s plan every little detail.”</div>
+ </div>
+
+ <div class="controls">
+  <input id="search" class="search" placeholder="Search tasks, vendors, outfits, food…">
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="open">Pending</button>
+  <button class="filter" data-filter="done">Completed</button>
+  <button id="reset">Reset progress</button>
+ </div>
+
+ <div id="sections"></div>
+</main>
+<footer>Saloni &amp; Anup · Made for the memories ahead ♡</footer>
+
+<script>
+const sections=[
+{title:"Before We Begin",desc:"Lock the foundation of the wedding first.",icon:"🗓️",tasks:[
+["Decide all wedding functions + dates","Finalise Haldi, Mehendi, Sangeet, Wedding and Reception dates."],
+["Create complete wedding budget","Set an overall budget and allocate amounts for venue, food, décor, outfits, photography and other vendors."],
+["Create master guest list","Maintain separate bride-side, groom-side, friends and special-guest lists."],
+["Create 6-month planning timeline","Map major decisions and deadlines month by month."],
+["Create 3-month planning timeline","Lock vendors, invitations, outfits and major logistics."],
+["Create 1-month planning timeline","Focus on confirmations, alterations, RSVPs and final payments."],
+["Create 1-week final checklist","Confirm every vendor, outfit, guest and event requirement."],
+["Create wedding-day timeline","Write exact timings for makeup, entries, rituals, photography, meals and departures."]
+]},
+{title:"Bride & Groom",desc:"Everything Saloni and Anup need personally.",icon:"💍",tasks:[
+["Bride’s outfits for all functions","Finalise outfits for Haldi, Mehendi, Sangeet, Wedding and Reception."],
+["Groom’s outfits for all functions","Finalise outfits, colours, fabrics and fittings for every event."],
+["Dress selections","Shortlist, purchase and trial all outfits with enough alteration time."],
+["Accessories selection","Coordinate jewellery, bangles, hair accessories, watches, brooches and other details."],
+["Jewellery selection / finalisation","Complete bridal jewellery and ensure bills, boxes and safekeeping."],
+["Wedding shoes / footwear","Select comfortable footwear for every function and keep a backup pair."],
+["Couple rings / wedding rings","Finalise design, sizes, engraving and delivery date."],
+["Outfit trials + alterations","Schedule final fittings and confirm every outfit is ready."],
+["Groom’s accessories","Watch, sehra, safa, brooch, mojdi and other wedding-day accessories."],
+["Bride’s accessories","Bangles, jewellery, hair accessories, clutch and function-specific pieces."]
+]},
+{title:"Beauty & Grooming",desc:"Trials, appointments and wedding-week preparation.",icon:"💄",tasks:[
+["Makeup artist","Shortlist, compare packages, check availability and book the bridal makeup artist."],
+["Bridal makeup trial","Test the final look, products, base, eye makeup and lipstick before the wedding."],
+["Hair stylist / hair trials","Decide hairstyles for each event and test the bridal hairstyle."],
+["Manicure & pedicure","Book a clean-up and final appointment close to the wedding."],
+["Mehendi artist","Finalise artist, package, timing, design style and number of people."],
+["Groom grooming appointment","Plan haircut, beard styling, facial/cleanup and final grooming."],
+["Facial / skincare appointments","Create a simple schedule and avoid experimenting with new products near the wedding."],
+["Emergency beauty kit","Keep pins, tissues, makeup touch-up items, safety pins, blister pads and other essentials."]
+]},
+{title:"Photography & Memories",desc:"Capture the moments you’ll want to relive.",icon:"📸",tasks:[
+["Photographer — pre-wedding & wedding","Compare portfolios, packages, deliverables and book the team."],
+["Videographer / cinematic video","Confirm wedding film, teaser, full ceremony coverage and delivery timeline."],
+["Pre-wedding shoot concept","Choose the story, outfits, mood, props and shot ideas."],
+["Pre-wedding shoot venue","Shortlist locations and check permissions, timing and travel."],
+["Pre-wedding outfits","Coordinate Saloni and Anup’s looks for every shoot setup."],
+["Shot list","Prepare must-have couple, family, friends, rituals and candid shots."],
+["Family group photo list","Write names/groups in advance so important photos aren’t missed."],
+["Wedding album selection","Confirm album size, number of pages, design and delivery."],
+["Drone photography","Check venue rules and book if required."],
+["Instagram / reel content plan","Decide who captures short-form content and what moments to prioritise."]
+]},
+{title:"Invitations & Guests",desc:"Make sure everyone knows where to be and when.",icon:"💌",tasks:[
+["Custom invites","Finalise invitation concept, wording, colours, packaging and printing."],
+["Wedding card designing","Create the main physical card and proof every name, date and venue."],
+["Digital invitation","Prepare WhatsApp / digital invite versions for easy sharing."],
+["Friend invite list","Prepare a dedicated friends list for Saloni and Anup."],
+["Final master guest list","Freeze names, family groups, phone numbers and RSVP status."],
+["RSVP tracking","Track confirmed, tentative and unavailable guests."],
+["Invitation distribution plan","Decide who will personally deliver cards and by when."],
+["Special guests / VIP list","Identify important guests who need personal coordination."],
+["Guest accommodation list","Track room requirements, check-in/check-out and room allocation."],
+["Return gifts","Choose, order, pack and assign someone for distribution."],
+["Gift packing","Prepare shagun/gift envelopes, labels and a safe storage system."]
+]},
+{title:"Functions & Décor",desc:"Give every celebration its own personality.",icon:"🌸",tasks:[
+["Theme finalisation","Create an overall wedding visual direction and event-wise themes."],
+["Haldi planning","Décor, seating, dress code, food, music, photography and activities."],
+["Mehendi planning","Mehendi seating, artist area, décor, music, snacks and guest comfort."],
+["Sangeet planning","Performances, choreography, stage, music, rehearsals and running order."],
+["Wedding ceremony planning","Mandap, rituals, seating, varmala, entries, lighting and timings."],
+["Reception planning","Stage, couple entry, guest flow, speeches, dinner and photography."],
+["Décor & floral arrangements","Finalise flowers, tables, entrance, stage, ceiling and function-specific décor."],
+["Stage / backdrop design","Approve design, dimensions, florals, lighting and seating."],
+["Bride & groom entries","Plan entry concepts, music, props, choreography and timing."],
+["Couple seating / mandap setup","Confirm layout, comfort, visibility and ritual requirements."],
+["Dance performances / choreography","Select songs, assign performers, rehearsals and final order."],
+["DJ / music / live band","Book entertainment and share event-wise music requirements."],
+["Sound & lighting","Confirm microphones, speakers, stage lights and backup equipment."],
+["Welcome signage / venue signage","Prepare welcome board, direction signs, event boards and seating signs."],
+["Photo booth / selfie area","Choose concept, props, backdrop and location."]
+]},
+{title:"Food & Hospitality",desc:"Plan the menu around each celebration.",icon:"🍽️",tasks:[
+["Menu cuisines selection according to events","Create a distinct menu for Haldi, Mehendi, Sangeet, Wedding and Reception."],
+["Hing kachori / signature food selection","Decide where signature items such as hing kachori fit best."],
+["Caterer finalisation","Compare menus, tasting, service staff, counters, timings and final pricing."],
+["Dessert / mithai selection","Select traditional mithai and event-specific desserts."],
+["Wedding cake, if required","Choose flavour, size, design and delivery timing."],
+["Welcome drinks","Plan welcome beverages for each function and season."],
+["Late-night snacks","Arrange food for the wedding party, family and late-night guests if needed."],
+["Hospitality team","Assign family/friends to handle guest welcome, rooms, transport and special requests."]
+]},
+{title:"Venue & Logistics",desc:"The behind-the-scenes details that keep the day smooth.",icon:"📍",tasks:[
+["Pre-wedding venue selection","Compare locations, capacity, ambience, parking, permissions and package."],
+["Wedding venue finalisation","Lock the venue after checking capacity, rooms, décor restrictions and timings."],
+["Rooms / accommodation booking","Reserve rooms and create guest-wise allocation."],
+["Guest transportation / cars","Plan airport/railway pickup, hotel transfers and wedding-day vehicles."],
+["Parking arrangements","Confirm parking capacity, valet and guest directions."],
+["Generator / backup power","Confirm backup electricity for lights, sound, décor and catering."],
+["Vendor contracts & advance payments","Keep contracts, invoices, advances and balances organised."],
+["Vendor contact list","Maintain one master sheet with every vendor and emergency contact."],
+["Wedding-day coordinator","Assign one person to coordinate vendors so the couple can enjoy the wedding."],
+["Weather backup plan","Especially important for outdoor functions; prepare an indoor alternative."]
+]},
+{title:"Rituals & Family",desc:"Respect the traditions while keeping responsibilities clear.",icon:"🪔",tasks:[
+["Pandit finalisation","Confirm pandit availability, ceremony timing, fees and requirements."],
+["Wedding rituals list","Write every ritual in order with approximate timings."],
+["Pooja samagri","Prepare a complete list and assign one person to purchase/organise it."],
+["Varmala / garlands","Select design, flowers, delivery timing and backup plan."],
+["Sehra / safa","Finalise style, colour, fitting and who will help Anup wear it."],
+["Haldi ceremony requirements","Prepare haldi, seating, décor, towels, clothes and cleanup arrangements."],
+["Mehendi ceremony requirements","Confirm seating, artists, snacks, music and guest flow."],
+["Family responsibilities","Assign clear responsibilities for each function and key guest group."],
+["Gifts / shagun envelopes","Prepare envelopes, labels and a secure person for handling them."],
+["Family traditions / customs","Write down special traditions from both families so nothing is missed."]
+]},
+{title:"Money & Administration",desc:"Keep every payment and important document under control.",icon:"💰",tasks:[
+["Vendor payment schedule","Record booking advance, milestone payments and final balances."],
+["Track all advances","Maintain proof/receipts for every vendor payment."],
+["Emergency cash","Keep a small wedding-day emergency fund with a trusted person."],
+["Jewellery / bills / documents","Store purchase bills, warranties and important documents safely."],
+["Marriage registration / documentation","Check required documents, witnesses and post-wedding registration process."],
+["Honeymoon planning","Shortlist destination, dates, flights, hotel, budget and documents."]
+]},
+{title:"Final Week & Wedding Day",desc:"The last-mile checklist for a stress-free celebration.",icon:"✨",tasks:[
+["Final guest count confirmation","Share final numbers with venue and caterer."],
+["Final menu confirmation","Confirm menu, counters, quantities and dietary requirements."],
+["Final décor confirmation","Approve the final layout and vendor arrival/setup time."],
+["Final venue walkthrough","Walk through every area and confirm the planned setup."],
+["Final outfit check","Collect all outfits, accessories, footwear and jewellery."],
+["Pack event-wise emergency kits","Prepare one kit for bride, groom and each function."],
+["Prepare vendor contact sheet","Print/share the master contact list with the coordinator."],
+["Assign wedding-day responsibilities","Give each important task to a named person — not just a family group."],
+["Keep important items together","Rings, documents, jewellery, envelopes, phones, chargers and keys."],
+["Eat, rest and enjoy","Leave buffer time for the couple. The wedding should be lived, not managed."]
+]}
+];
+
+const storageKey="saloni-anup-wedding-v2";
+let state=JSON.parse(localStorage.getItem(storageKey)||"{}");
+let filter="all",query="";
+
+function taskId(t){return btoa(unescape(encodeURIComponent(t))).replace(/[^a-zA-Z0-9]/g,"").slice(0,24)}
+function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
+function render(){
+ const root=document.getElementById("sections");root.innerHTML="";
+ let visible=0;
+ sections.forEach((s,si)=>{
+  const tasks=s.tasks.filter(([t,d])=>{
+   const match=(t+" "+d+" "+s.title).toLowerCase().includes(query.toLowerCase());
+   const checked=!!state[taskId(t)];
+   return match&&(filter==="all"||(filter==="done"&&checked)||(filter==="open"&&!checked));
+  });
+  if(!tasks.length)return;
+  visible+=tasks.length;
+  const sec=document.createElement("section");sec.className="section";
+  sec.innerHTML=`<div class="section-title"><h2>${s.title}</h2><p>${tasks.length} task${tasks.length===1?"":"s"}</p></div><div class="grid"></div>`;
+  const grid=sec.querySelector(".grid");
+  const card=document.createElement("article");card.className="card category";
+  card.innerHTML=`<div class="cathead"><div class="icon">${s.icon}</div><div><h3>${s.title}</h3><small>${s.desc}</small></div></div><div class="items"></div>`;
+  const items=card.querySelector(".items");
+  tasks.forEach(([t,d])=>{
+   const id=taskId(t),checked=!!state[id];
+   const row=document.createElement("div");row.className="item"+(checked?" done":"");
+   row.innerHTML=`<input class="check" type="checkbox" ${checked?"checked":""}><div class="item-content"><div class="task">${t}</div><div class="details">${d}</div></div>`;
+   row.querySelector(".check").addEventListener("change",e=>{state[id]=e.target.checked;save();render()});
+   items.appendChild(row);
+  });
+  grid.appendChild(card);root.appendChild(sec);
+ });
+ if(!visible)root.innerHTML='<div class="card empty">No wedding tasks match your search.</div>';
+ updateStats();
+}
+function updateStats(){
+ const total=sections.reduce((n,s)=>n+s.tasks.length,0);
+ const done=sections.reduce((n,s)=>n+s.tasks.filter(([t])=>state[taskId(t)]).length,0);
+ const pct=Math.round(done/total*100);
+ document.getElementById("total").textContent=total;
+ document.getElementById("done").textContent=done;
+ document.getElementById("remaining").textContent=total-done;
+ document.getElementById("pct").textContent=pct+"%";
+ document.getElementById("bar").style.width=pct+"%";
+}
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render()});
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()
+}));
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset all wedding planning progress?")){state={};save();render()}});
+render();
+</script>
+</body>
+</html>
